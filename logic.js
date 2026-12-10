@@ -95,13 +95,13 @@ function rollAddOnTiming() {
 // ---- RUSH(ST)中 ----
 
 const P_RUSH = 1 / 99.9;
-const RUSH_ST_COUNT = 145;
+const RUSH_ST_COUNT = 144;
 
 function spinRush() {
   return Math.random() < P_RUSH ? 'hit' : 'miss';
 }
 
-// ST145回転中に1回以上当選する確率（約76.7%）
+// ST144回転中に1回以上当選する確率（約76.5%）
 const P_ST_HIT = 1 - Math.pow(1 - P_RUSH, RUSH_ST_COUNT);
 
 // RUSH中の当選回数(rushHits)に対する分布。

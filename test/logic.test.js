@@ -76,9 +76,9 @@ test('rollAddOn is true only under P_ADDON_CONTINUE (25%)', () => {
   assert.equal(withMockRandom([0.3], () => logic.rollAddOn()), false);
 });
 
-test('P_RUSH is 1/99.9 and RUSH_ST_COUNT is 145', () => {
+test('P_RUSH is 1/99.9 and RUSH_ST_COUNT is 144', () => {
   assert.equal(logic.P_RUSH, 1 / 99.9);
-  assert.equal(logic.RUSH_ST_COUNT, 145);
+  assert.equal(logic.RUSH_ST_COUNT, 144);
 });
 
 test('spinRush returns hit when the draw beats P_RUSH, miss otherwise', () => {
@@ -98,9 +98,9 @@ test('rollRushHitType picks big/mid/small by cumulative weight order', () => {
   assert.equal(withMockRandom([0.999], () => logic.rollRushHitType()), 'small');
 });
 
-test('createRushState starts with 145 ST and zeroed counters', () => {
+test('createRushState starts with 144 ST and zeroed counters', () => {
   assert.deepEqual(logic.createRushState(), {
-    stRemaining: 145,
+    stRemaining: 144,
     chainCount: 0,
     counts: { big: 0, mid: 0, small: 0 },
     actualBalls: 0,
@@ -112,7 +112,7 @@ test('applyRushSpin on a miss decrements stRemaining and reports miss', () => {
   const state = logic.createRushState();
   const { rushState, outcome } = withMockRandom([0.5], () => logic.applyRushSpin(state));
   assert.equal(outcome, 'miss');
-  assert.equal(rushState.stRemaining, 144);
+  assert.equal(rushState.stRemaining, 143);
 });
 
 test('applyRushSpin on the last ST spin with a miss reports st_end', () => {
@@ -122,11 +122,11 @@ test('applyRushSpin on the last ST spin with a miss reports st_end', () => {
   assert.equal(rushState.stRemaining, 0);
 });
 
-test('applyRushSpin on a hit resets ST to 145, increments chainCount and the matching counter', () => {
+test('applyRushSpin on a hit resets ST to 144, increments chainCount and the matching counter', () => {
   const state = logic.createRushState();
   const { rushState, outcome } = withMockRandom([0, 0], () => logic.applyRushSpin(state));
   assert.equal(outcome, 'hit_big');
-  assert.equal(rushState.stRemaining, 145);
+  assert.equal(rushState.stRemaining, 144);
   assert.equal(rushState.chainCount, 1);
   assert.equal(rushState.counts.big, 1);
   assert.equal(rushState.actualBalls, 2800);
@@ -161,7 +161,7 @@ test('rollAddOnTiming splits 3/2/1/0 at 5/15/30/50%', () => {
 });
 
 test('chainProbability: 1連 ends with prob 1-P_ST_HIT, deeper chains decay by P_ST_HIT', () => {
-  assert.ok(Math.abs(logic.P_ST_HIT - 0.7675) < 0.001);
+  assert.ok(Math.abs(logic.P_ST_HIT - 0.7651) < 0.001);
   const one = logic.chainProbability(0);
   assert.equal(one.atLeast, 1);
   assert.ok(Math.abs(one.exact - (1 - logic.P_ST_HIT)) < 1e-12);
